@@ -1,761 +1,236 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html dir="rtl" lang="ar">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تخصصات الحاسبات والبرمجة</title>
+    <title>دليلك لمجالات البرمجة | عمر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
-            --transition: all 0.3s ease;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #ec4899;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-light: #cbd5e1;
         }
-        
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         body {
-            background-color: #f5f7fa;
-            color: #333;
-            line-height: 1.6;
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
         }
-        
+
         .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-        
-        /* التصميم العام */
-        header {
-            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
-            color: white;
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-        }
-        
-        .logo i {
-            margin-right: 10px;
-            color: var(--secondary-color);
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-        
-        .nav-links li {
-            margin-left: 1.5rem;
-        }
-        
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-            padding: 0.5rem 0;
-            position: relative;
-        }
-        
-        .nav-links a:after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 0;
-            left: 0;
-            background-color: var(--secondary-color);
-            transition: var(--transition);
-        }
-        
-        .nav-links a:hover:after {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            max-width: 500px;
             width: 100%;
-        }
-        
-        .hero {
-            padding: 4rem 0;
             text-align: center;
-            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3');
-            background-size: cover;
-            color: white;
         }
-        
-        .hero h1 {
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto 2rem;
-        }
-        
-        .btn {
-            display: inline-block;
-            background-color: var(--secondary-color);
             color: white;
-            padding: 0.8rem 1.5rem;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
         }
-        
-        .btn:hover {
-            background-color: var(--primary-color);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
         }
-        
-        /* قسم التخصصات */
-        .specialties {
-            padding: 4rem 0;
+
+        p.subtitle {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 1rem;
         }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            position: relative;
-            font-size: 2rem;
-            color: var(--primary-color);
-        }
-        
-        .section-title:after {
-            content: '';
-            position: absolute;
-            width: 80px;
-            height: 3px;
-            background-color: var(--secondary-color);
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        
-        .specialties-grid {
+
+        .links-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
+            gap: 15px;
+            margin-bottom: 30px;
         }
-        
-        .specialty-card {
-            background-color: white;
-            border-radius: 10px;
-            overflow: hidden;
-            transition: var(--transition);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            position: relative;
-        }
-        
-        .specialty-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .card-header {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 1.5rem;
-            text-align: center;
-        }
-        
-        .card-body {
-            padding: 1.5rem;
-        }
-        
-        .card-body p {
-            margin-bottom: 1.5rem;
-            color: #555;
-        }
-        
-        .sub-specialties {
-            background-color: #f8f9fa;
-            padding: 1rem;
-            border-radius: 5px;
-            margin-top: 1rem;
-        }
-        
-        .sub-specialties h4 {
-            margin-bottom: 0.5rem;
-            color: var(--primary-color);
+
+        .action-btn {
             display: flex;
             align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
-        
-        .sub-specialties h4 i {
-            margin-left: 5px;
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            border-color: var(--primary);
         }
-        
-        .sub-specialties ul {
-            list-style-type: none;
-            padding-right: 1rem;
-        }
-        
-        .sub-specialties li {
-            padding: 0.3rem 0;
-            position: relative;
-        }
-        
-        .sub-specialties li:before {
-            content: "•";
-            color: var(--secondary-color);
-            font-weight: bold;
-            display: inline-block;
-            width: 1em;
-            margin-left: -1em;
-        }
-        
-        /* قسم التفاصيل */
-        .specialty-details {
-            display: none;
-            padding: 2rem;
-            background-color: white;
-            border-radius: 10px;
-            margin-top: 2rem;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        }
-        
-        .specialty-details.active {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .detail-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid #eee;
-        }
-        
-        .close-details {
-            background: none;
+
+        .action-btn.primary {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
             border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--accent-color);
+        }
+
+        .action-btn.primary:hover {
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .audio-section {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            text-align: right;
+        }
+
+        .audio-item {
+            margin-bottom: 15px;
         }
         
-        /* التذييل */
-        footer {
-            background-color: var(--dark-color);
-            color: white;
-            padding: 2rem 0;
-            text-align: center;
+        .audio-item:last-child {
+            margin-bottom: 0;
         }
-        
-        .footer-content {
+
+        .audio-title {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: var(--text-light);
             display: flex;
-            flex-direction: column;
             align-items: center;
+            gap: 8px;
         }
-        
+
+        audio {
+            width: 100%;
+            height: 40px;
+            outline: none;
+        }
+
         .social-links {
-            margin: 1rem 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
         }
-        
-        .social-links a {
-            color: white;
-            margin: 0 10px;
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 1.5rem;
-            transition: var(--transition);
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        
-        .social-links a:hover {
-            color: var(--secondary-color);
+
+        .youtube {
+            background: #FF0000;
         }
-        
-        /* التصميم المتجاوب */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
-            .hero p {
-                font-size: 1rem;
-            }
-            
-            .specialties-grid {
-                grid-template-columns: 1fr;
-            }
+
+        .linkedin {
+            background: #0077b5;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
         }
     </style>
 </head>
 <body>
-    <!-- الرأس -->
-    <header>
-        <div class="container">
-            <nav>
-                <div class="logo">
-                    <i class="fas fa-laptop-code"></i> تخصصات الحاسوب
-                </div>
-                <ul class="nav-links">
-                    <li><a href="#home">الرئيسية</a></li>
-                    <li><a href="#specialties">التخصصات</a></li>
-                    <li><a href="#about">عن الموقع</a></li>
-                    <li><a href="#contact">اتصل بنا</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
 
-    <!-- القسم الرئيسي -->
-    <section class="hero" id="home">
-        <div class="container">
-            <h1>اكتشف عالم تخصصات الحاسبات والبرمجة</h1>
-            <p>استكشف مجموعة متنوعة من التخصصات التقنية واختر المسار الذي يناسب شغفك ومهاراتك في عالم التكنولوجيا</p>
-            <a href="#specialties" class="btn">اكتشف التخصصات</a>
+    <div class="container">
+        <div class="profile-img">
+            <i class="fa-solid fa-code"></i>
         </div>
-    </section>
+        <h1>خريطة مجالات البرمجة</h1>
+        <p class="subtitle">كل ما تحتاجه لتبدأ رحلتك البرمجية بشكل صحيح</p>
 
-    <!-- قسم التخصصات -->
-    <section class="specialties" id="specialties">
-        <div class="container">
-            <h2 class="section-title">التخصصات التقنية</h2>
+        <div class="links-grid">
+            <a href="https://omarhamdu.github.io/test/" target="_blank" class="action-btn primary">
+                <i class="fa-solid fa-compass"></i>
+                اختبار تحديد المجال البرمجي
+            </a>
             
-            <div class="specialties-grid">
-                <!-- تطوير الويب -->
-                <div class="specialty-card" data-specialty="web">
-                    <div class="card-header">
-                        <h3>تطوير الويب</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>يتخصص مطورو الويب في بناء وتصميم المواقع الإلكترونية والتطبيقات التي تعمل من خلال متصفحات الإنترنت.</p>
-                        
-                        <div class="sub-specialties">
-                            <h4><i class="fas fa-code-branch"></i> الأقسام:</h4>
-                            <ul>
-                                <li>تطوير الواجهة الأمامية (Frontend)</li>
-                                <li>تطوير الواجهة الخلفية (Backend)</li>
-                                <li>تطوير الويب الكامل (Full Stack)</li>
-                                <li>تطوير ووردبريس (WordPress)</li>
-                                <li>تجربة المستخدم (UX)</li>
-                            </ul>
-                        </div>
-                        
-                        <button class="btn read-more" data-target="web">اقرأ المزيد</button>
-                    </div>
+            <a href="roadmap.pdf" target="_blank" class="action-btn">
+                <i class="fa-solid fa-file-pdf" style="color: #ef4444;"></i>
+                برزنتيشن مجالات البرمجة (PDF)
+            </a>
+        </div>
+
+        <div class="audio-section">
+            <div class="audio-item">
+                <div class="audio-title">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    مقدمة عن المجالات التقنية
                 </div>
-                
-                <!-- تطوير الألعاب -->
-                <div class="specialty-card" data-specialty="game">
-                    <div class="card-header">
-                        <h3>تطوير الألعاب</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>يهتم مطورو الألعاب بإنشاء وتصميم الألعاب الإلكترونية لمختلف المنصات مثل الحواسيب والهواتف وأجهزة الألعاب.</p>
-                        
-                        <div class="sub-specialties">
-                            <h4><i class="fas fa-code-branch"></i> الأقسام:</h4>
-                            <ul>
-                                <li>محركات الألعاب (Game Engines)</li>
-                                <li>برمجة اللعبة (Gameplay Programming)</li>
-                                <li>تصميم الشخصيات (Character Design)</li>
-                                <li>الرسومات ثلاثية الأبعاد (3D Graphics)</li>
-                                <li>الصوت والموسيقى (Audio & Music)</li>
-                            </ul>
-                        </div>
-                        
-                        <button class="btn read-more" data-target="game">اقرأ المزيد</button>
-                    </div>
-                </div>
-                
-                <!-- تطوير التطبيقات -->
-                <div class="specialty-card" data-specialty="app">
-                    <div class="card-header">
-                        <h3>تطوير التطبيقات</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>يتخصص مطورو التطبيقات في برمجة التطبيقات للهواتف الذكية والأجهزة اللوحية بأنظمة iOS وAndroid.</p>
-                        
-                        <div class="sub-specialties">
-                            <h4><i class="fas fa-code-branch"></i> الأقسام:</h4>
-                            <ul>
-                                <li>تطبيقات iOS (سويفت)</li>
-                                <li>تطبيقات Android (جافا، كوتلن)</li>
-                                <li>التطبيقات الهجينة (Hybrid)</li>
-                                <li>تطبيقات enterprise</li>
-                                <li>تطبيقات الأجهزة القابلة للارتداء</li>
-                            </ul>
-                        </div>
-                        
-                        <button class="btn read-more" data-target="app">اقرأ المزيد</button>
-                    </div>
-                </div>
-                
-                <!-- الأمن السيبراني -->
-                <div class="specialty-card" data-specialty="cyber">
-                    <div class="card-header">
-                        <h3>الأمن السيبراني</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>يركز متخصصو الأمن السيبراني على حماية الأنظمة والشبكات والبيانات من الهجمات الإلكترونية والاختراقات.</p>
-                        
-                        <div class="sub-specialties">
-                            <h4><i class="fas fa-code-branch"></i> الأقسام:</h4>
-                            <ul>
-                                <li>أخلاقيات الاختراق (Ethical Hacking)</li>
-                                <li>تحليل البرمجيات الخبيثة (Malware Analysis)</li>
-                                <li>استجابة الحوادث (Incident Response)</li>
-                                <li>أمن التطبيقات (Application Security)</li>
-                                <li>التدقيق الأمني (Security Auditing)</li>
-                            </ul>
-                        </div>
-                        
-                        <button class="btn read-more" data-target="cyber">اقرأ المزيد</button>
-                    </div>
-                </div>
-                
-                <!-- علوم الحاسب -->
-                <div class="specialty-card" data-specialty="cs">
-                    <div class="card-header">
-                        <h3>علوم الحاسب</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>يهتم علماء الحاسب بالأساسيات النظرية للحوسبة والخوارزميات وهياكل البيانات والذكاء الاصطناعي.</p>
-                        
-                        <div class="sub-specialties">
-                            <h4><i class="fas fa-code-branch"></i> الأقسام:</h4>
-                            <ul>
-                                <li>الخوارزميات وهياكل البيانات</li>
-                                <li>نظرية الحوسبة (Theory of Computation)</li>
-                                <li>أنظمة التشغيل (Operating Systems)</li>
-                                <li>هندسة البرمجيات (Software Engineering)</li>
-                                <li>اللغات الشكلية (Formal Languages)</li>
-                            </ul>
-                        </div>
-                        
-                        <button class="btn read-more" data-target="cs">اقرأ المزيد</button>
-                    </div>
-                </div>
-                
-                <!-- نظم المعلومات -->
-                <div class="specialty-card" data-specialty="is">
-                    <div class="card-header">
-                        <h3>نظم المعلومات</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>يجمع تخصص نظم المعلومات بين تقنية المعلومات وإدارة الأعمال لتحسين العمليات التنظيمية واتخاذ القرارات.</p>
-                        
-                        <div class="sub-specialties">
-                            <h4><i class="fas fa-code-branch"></i> الأقسام:</h4>
-                            <ul>
-                                <li>نظم المعلومات الإدارية (MIS)</li>
-                                <li>تحليل النظم (Systems Analysis)</li>
-                                <li>إدارة قواعد البيانات (Database Management)</li>
-                                <li>تخطيط موارد المؤسسات (ERP)</li>
-                                <li>إدارة مشاريع التقنية (IT Project Management)</li>
-                            </ul>
-                        </div>
-                        
-                        <button class="btn read-more" data-target="is">اقرأ المزيد</button>
-                    </div>
-                </div>
-                
-                <!-- الذكاء الاصطناعي -->
-                <div class="specialty-card" data-specialty="ai">
-                    <div class="card-header">
-                        <h3>الذكاء الاصطناعي</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>يركز الذكاء الاصطناعي على تطوير أنظمة قادرة على التعلم واتخاذ القرارات ومحاكاة الذكاء البشري.</p>
-                        
-                        <div class="sub-specialties">
-                            <h4><i class="fas fa-code-branch"></i> الأقسام:</h4>
-                            <ul>
-                                <li>تعلم الآلة (Machine Learning)</li>
-                                <li>الشبكات العصبية (Neural Networks)</li>
-                                <li>معالجة اللغة الطبيعية (NLP)</li>
-                                <li>الرؤية الحاسوبية (Computer Vision)</li>
-                                <li>الأنظمة الخبيرة (Expert Systems)</li>
-                            </ul>
-                        </div>
-                        
-                        <button class="btn read-more" data-target="ai">اقرأ المزيد</button>
-                    </div>
-                </div>
-                
-                <!-- علم البيانات -->
-                <div class="specialty-card" data-specialty="data">
-                    <div class="card-header">
-                        <h3>علم البيانات</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>يتخصص علماء البيانات في استخراج insights وقيمة من البيانات الضخمة باستخدام التقنيات الإحصائية والخوارزميات.</p>
-                        
-                        <div class="sub-specialties">
-                            <h4><i class="fas fa-code-branch"></i> الأقسام:</h4>
-                            <ul>
-                                <li>تحليل البيانات (Data Analysis)</li>
-                                <li>التعلم الآلي (Machine Learning)</li>
-                                <li>التصور البياني (Data Visualization)</li>
-                                <li>التنقيب عن البيانات (Data Mining)</li>
-                                <li>الإحصاء الحاسوبي (Computational Statistics)</li>
-                            </ul>
-                        </div>
-                        
-                        <button class="btn read-more" data-target="data">اقرأ المزيد</button>
-                    </div>
-                </div>
-                
-                <!-- هندسة الحاسب -->
-                <div class="specialty-card" data-specialty="ce">
-                    <div class="card-header">
-                        <h3>هندسة الحاسب</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>تهتم هندسة الحاسب بتصميم وتطوير المكونات المادية والبرمجيات للأنظمة الحاسوبية المتكاملة.</p>
-                        
-                        <div class="sub-specialties">
-                            <h4><i class="fas fa-code-branch"></i> الأقسام:</h4>
-                            <ul>
-                                <li>هندسة العتاد (Hardware Engineering)</li>
-                                <li>هندسة البرمجيات المنخفضة المستوى</li>
-                                <li>أنظمة embedded systems</li>
-                                <li>هندسة الشبكات (Network Engineering)</li>
-                                <li>هندسة المعالجات (Processor Design)</li>
-                            </ul>
-                        </div>
-                        
-                        <button class="btn read-more" data-target="ce">اقرأ المزيد</button>
-                    </div>
-                </div>
-                
-                <!-- أمن الشبكات -->
-                <div class="specialty-card" data-specialty="netsec">
-                    <div class="card-header">
-                        <h3>أمن الشبكات</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>يتخصص مهندسو أمن الشبكات في حماية البنية التحتية للشبكات من التهديدات الإلكترونية والاختراقات.</p>
-                        
-                        <div class="sub-specialties">
-                            <h4><i class="fas fa-code-branch"></i> الأقسام:</h4>
-                            <ul>
-                                <li>أمن البنية التحتية للشبكات</li>
-                                <li>جدران الحماية (Firewalls)</li>
-                                <li>أنظمة كشف التسلل (IDS)</li>
-                                <li>الشبكات الخاصة الافتراضية (VPN)</li>
-                                <li>أمن الاتصالات اللاسلكية</li>
-                            </ul>
-                        </div>
-                        
-                        <button class="btn read-more" data-target="netsec">اقرأ المزيد</button>
-                    </div>
-                </div>
-                
-                <!-- أمن المعلومات -->
-                <div class="specialty-card" data-specialty="infosec">
-                    <div class="card-header">
-                        <h3>أمن المعلومات</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>يركز أمن المعلومات على حماية البيانات والمعلومات من الوصول غير المصرح به أو التعديل أو الإتلاف.</p>
-                        
-                        <div class="sub-specialties">
-                            <h4><i class="fas fa-code-branch"></i> الأقسام:</h4>
-                            <ul>
-                                <li>إدارة مخاطر أمن المعلومات</li>
-                                <li>التشفير وأمن البيانات (Cryptography)</li>
-                                <li>الامتثال والمعايير الأمنية</li>
-                                <li>التحقيق في جرائم التقنية</li>
-                                <li>تطوير سياسات الأمن</li>
-                            </ul>
-                        </div>
-                        
-                        <button class="btn read-more" data-target="infosec">اقرأ المزيد</button>
-                    </div>
-                </div>
+                <audio controls>
+                    <source src="voice1.m4a" type="audio/mp4">
+                    متصفحك لا يدعم مشغل الصوت.
+                </audio>
             </div>
             
-            <!-- قسم التفاصيل (سيتم تعبئته بالجافاسكريبت) -->
-            <div id="specialty-details" class="specialty-details">
-                <!-- المحتوى سيعرض هنا -->
-            </div>
-        </div>
-    </section>
-
-    <!-- التذييل -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <h3>تخصصات الحاسبات والبرمجة</h3>
-                <p>اكتشف عالم التكنولوجيا واختر مسارك المهني</p>
-                <div class="social-links">
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-linkedin"></i></a>
+            <div class="audio-item">
+                <div class="audio-title">
+                    <i class="fa-solid fa-headphones"></i>
+                    كيف تختار المجال الأنسب لك؟
                 </div>
-                <p>&copy; 2023 جميع الحقوق محفوظة</p>
+                <audio controls>
+                    <source src="voice2.m4a" type="audio/mp4">
+                    متصفحك لا يدعم مشغل الصوت.
+                </audio>
             </div>
         </div>
-    </footer>
 
-    <script>
-        // بيانات التخصصات
-        const specialtiesData = {
-            web: {
-                title: "تطوير الويب",
-                description: "يتخصص مطورو الويب في بناء وتصميم المواقع الإلكترونية والتطبيقات التي تعمل من خلال متصفحات الإنترنت. ينقسم هذا التخصص إلى جزئين رئيسيين: تطوير الواجهة الأمامية (Front-end) التي تهتم بما يراه المستخدم ويتفاعل معه، وتطوير الواجهة الخلفية (Back-end) التي تهتم بمعالجة البيانات على الخوادم وقواعد البيانات.",
-                skills: ["HTML/CSS", "JavaScript", "أطر عمل مثل React أو Angular", "تقنيات الخادم مثل Node.js أو PHP", "قواعد البيانات"],
-                opportunities: ["مطور ويب مستقل", "مطور في شركات التقنية", "مصمم واجهات المستخدم", "مطور تطبيقات ويب متقدمة"]
-            },
-            game: {
-                title: "تطوير الألعاب",
-                description: "يهتم مطورو الألعاب بإنشاء وتصميم الألعاب الإلكترونية لمختلف المنصات مثل الحواسيب والهواتف وأجهزة الألعاب. يشمل هذا التخصص تصميم الشخصيات والبيئات والميكانيكيات داخل اللعبة، بالإضافة إلى برمجة السلوكيات والمؤثرات البصرية والصوتية.",
-                skills: ["محركات الألعاب مثل Unity أو Unreal Engine", "برمجة C# أو C++", "تصميم الرسومات ثلاثية الأبعاد", "تصميم الصوت والموسيقى", "الذكاء الاصطناعي للألعاب"],
-                opportunities: ["مطور ألعاب في استوديوهات الألعاب", "مصمم ألعاب مستقل", "مبرمج خاصية الألعاب", "مختبر ألعاب"]
-            },
-            app: {
-                title: "تطوير التطبيقات",
-                description: "يتخصص مطورو التطبيقات في برمجة التطبيقات للهواتف الذكية والأجهزة اللوحية بأنظمة iOS وAndroid. يشمل هذا التخصص تطوير تطبيقات原生 (Native) باستخدام لغات برمجة محددة لكل نظام، أو تطوير تطبيقات هجينة تعمل على multiple platforms.",
-                skills: ["Java أو Kotlin لنظام Android", "Swift أو Objective-C لنظام iOS", "أطر العمل مثل React Native أو Flutter", "واجهات برمجة التطبيقات (APIs)", "تجربة المستخدم (UX) للهواتف"],
-                opportunities: ["مطور تطبيقات Android", "مطور تطبيقات iOS", "مصمم واجهات تطبيقات الهواتف", "مستشار تقني للهواتف"]
-            },
-            cyber: {
-                title: "الأمن السيبراني",
-                description: "يركز متخصصو الأمن السيبراني على حماية الأنظمة والشبكات والبيانات من الهجمات الإلكترونية والاختراقات. يشمل هذا التخصص تحديد نقاط الضعف في الأنظمة، وتطوير استراتيجيات الحماية، والاستجابة للحوادث الأمنية، وضمان الامتثال للمعايير الأمنية.",
-                skills: ["أمن الشبكات", "أخلاقيات الاختراق (Ethical Hacking)", "تحليل البرمجيات الخبيثة", "إدارة الهوية والوصول", "التشفير"],
-                opportunities: ["محلل أمني", "خبير أخلاقيات الاختراق", "مسؤول أمن المعلومات", "مستشار أمني"]
-            },
-            cs: {
-                title: "علوم الحاسب",
-                description: "يهتم علماء الحاسب بالأساسيات النظرية للحوسبة والخوارزميات وهياكل البيانات والذكاء الاصطناعي. يشمل هذا التخصص دراسة كيفية معالجة البيانات وتخزينها ونقلها، وتصميم الخوارزميات الفعالة لحل المشكلات المعقدة.",
-                skills: ["الخوارزميات وهياكل البيانات", "لغات البرمجة مثل Python وJava وC++", "قواعد البيانات", "أنظمة التشغيل", "هندسة البرمجيات"],
-                opportunities: ["عالم حاسوب", "باحث أكاديمي", "مطور برمجيات", "محلل نظم"]
-            },
-            is: {
-                title: "نظم المعلومات",
-                description: "يجمع تخصص نظم المعلومات بين تقنية المعلومات وإدارة الأعمال لتحسين العمليات التنظيمية واتخاذ القرارات. يركز هذا التخصص على كيفية استخدام التقنية لتحقيق الأهداف الاستراتيجية للمنظمات وتحسين كفاءة العمليات.",
-                skills: ["تحليل الأعمال", "إدارة قواعد البيانات", "إدارة المشاريع التقنية", "تحليل وتصميم النظم", "ذكاء الأعمال"],
-                opportunities: ["محلل نظم", "مدير نظم المعلومات", "مستشار تقني", "محلل أعمال"]
-            },
-            ai: {
-                title: "الذكاء الاصطناعي",
-                description: "يركز الذكاء الاصطناعي على تطوير أنظمة قادرة على التعلم واتخاذ القرارات ومحاكاة الذكاء البشري. يشمل هذا التخصص تعلم الآلة، المعالجة الطبيعية للغة، الرؤية الحاسوبية، الأنظمة الخبيرة، والروبوتات.",
-                skills: ["تعلم الآلة", "الشبكات العصبية", "معالجة اللغة الطبيعية", "الرؤية الحاسوبية", "الإحصاء والاحتمالات"],
-                opportunities: ["باحث في الذكاء الاصطناعي", "مهندس تعلم آلي", "مطور أنظمة ذكية", "أخصائي معالجة اللغة الطبيعية"]
-            },
-            data: {
-                title: "علم البيانات",
-                description: "يتخصص علماء البيانات في استخراج insights وقيمة من البيانات الضخمة باستخدام التقنيات الإحصائية والخوارزميات. يشمل هذا التخصص جمع البيانات، تنظيفها، تحليلها، وعرض النتائج بطريقة تساعد في اتخاذ القرارات المستنيرة.",
-                skills: ["الإحصاء والرياضيات", "برمجة R أو Python", "تعلم الآلة", "تصور البيانات", "معالجة البيانات الضخمة"],
-                opportunities: ["عالم بيانات", "محلل بيانات", "مهندس بيانات", "أخصائي ذكاء الأعمال"]
-            },
-            ce: {
-                title: "هندسة الحاسب",
-                description: "تهتم هندسة الحاسب بتصميم وتطوير المكونات المادية والبرمجيات للأنظمة الحاسوبية المتكاملة. يجمع هذا التخصص بين الهندسة الكهربائية وعلوم الحاسب لتصميم أنظمة embedded systems، المعالجات، وأنظمة التشغيل منخفضة المستوى.",
-                skills: ["هندسة العتاد الصلب", "برمجة الأنظمة المدمجة", "هندسة البرمجيات منخفضة المستوى", "تصميم الدوائر الإلكترونية", "هندسة الشبكات"],
-                opportunities: ["مهندس عتاد", "مهندس أنظمة مدمجة", "مصمم معالجات", "مهندس شبكات"]
-            },
-            netsec: {
-                title: "أمن الشبكات",
-                description: "يتخصص مهندسو أمن الشبكات في حماية البنية التحتية للشبكات من التهديدات الإلكترونية والاختراقات. يشمل هذا التخصص تصميم شبكات آمنة، مراقبة حركة المرور، كشف ومنع التسلل، وإدارة جدران الحماية.",
-                skills: ["أمن البنية التحتية للشبكات", "إدارة جدران الحماية", "كشف ومنع التسلل", "الشبكات الخاصة الافتراضية (VPN)", "أمن الاتصالات اللاسلكية"],
-                opportunities: ["مهندس أمن شبكات", "أخصائي أمن بنية تحتية", "مدير أمن الشبكات", "محلل أمن شبكات"]
-            },
-            infosec: {
-                title: "أمن المعلومات",
-                description: "يركز أمن المعلومات على حماية البيانات والمعلومات من الوصول غير المصرح به أو التعديل أو الإتلاف. يشمل هذا التخصص تطوير سياسات الأمن، إدارة المخاطر، التشفير، والامتثال للمعايير الأمنية مثل ISO 27001.",
-                skills: ["إدارة مخاطر أمن المعلومات", "التشفير وأمن البيانات", "الامتثال والمعايير الأمنية", "التحقيق في جرائم التقنية", "تطوير سياسات الأمن"],
-                opportunities: ["أخصائي أمن معلومات", "مدير أمن المعلومات", "مسؤول الامتثال الأمني", "محقق جرائم إلكترونية"]
-            }
-        };
+        <div class="social-links">
+            <a href="https://www.youtube.com/@omarhmadi1" target="_blank" class="social-btn youtube" title="يوتيوب">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+            
+            <a href="https://www.linkedin.com/in/omar-hamdi-mahmoud-6735963b9" target="_blank" class="social-btn linkedin" title="لينكد إن">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+        </div>
+    </div>
 
-        // عرض تفاصيل التخصص
-        document.querySelectorAll('.read-more').forEach(button => {
-            button.addEventListener('click', function() {
-                const specialtyKey = this.getAttribute('data-target');
-                const specialty = specialtiesData[specialtyKey];
-                
-                const detailsContainer = document.getElementById('specialty-details');
-                detailsContainer.innerHTML = `
-                    <div class="detail-header">
-                        <h3>${specialty.title}</h3>
-                        <button class="close-details">✕</button>
-                    </div>
-                    <p><strong>الوصف:</strong> ${specialty.description}</p>
-                    <div class="details-content">
-                        <div class="skills-section">
-                            <h4>المهارات المطلوبة:</h4>
-                            <ul>
-                                ${specialty.skills.map(skill => `<li>${skill}</li>`).join('')}
-                            </ul>
-                        </div>
-                        <div class="opportunities-section">
-                            <h4>الفرص الوظيفية:</h4>
-                            <ul>
-                                ${specialty.opportunities.map(opp => `<li>${opp}</li>`).join('')}
-                            </ul>
-                        </div>
-                    </div>
-                `;
-                
-                detailsContainer.classList.add('active');
-                
-                // إضافة حدث لإغلاق التفاصيل
-                detailsContainer.querySelector('.close-details').addEventListener('click', function() {
-                    detailsContainer.classList.remove('active');
-                });
-                
-                // التمرير إلى قسم التفاصيل
-                detailsContainer.scrollIntoView({ behavior: 'smooth' });
-            });
-        });
-
-        // تأثير التمرير السلس للروابط
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
 </body>
 </html>
